@@ -1,0 +1,54 @@
+#Daniela Castiblanco Mendez
+#Grupo: 835
+#Programa: Ingenieria de Sistemas
+#Centro: CCAV Neiva
+#==============================================================#
+
+# Gestión de promociones del menú de un restaurante
+
+# Matriz del menú: [Nombre del producto, Categoría, Precio base]
+menu = [
+    ["Lomo de cerdo en salsa sweet", "Plato fuerte", 50000],
+    ["Pechuga Tropical", "Plato fuerte", 39000],
+    ["Patacones con hogao", "Entrada", 20000],
+    ["Limonada de panela", "Bebida", 10000],
+    ["Brownie con helado", "Postre", 15000],
+    ["Cazuela de mariscos", "Plato fuerte", 45000],
+]
+
+# Parámetros de la promoción
+CATEGORIA_OBJETIVO = "Plato fuerte"
+UMBRAL_PRECIO = 20000
+DESCUENTO = 0.15  # 15 %
+
+
+def calcular_precio_final(producto, categoria_objetivo, umbral, descuento):
+    """Calcula el precio final de un producto.
+    Aplica el descuento solo si el producto pertenece a la categoría objetivo
+    y su precio base es mayor que el umbral. En otro caso conserva el precio base.
+    """
+    categoria = producto[1]
+    precio_base = producto[2]
+
+    if categoria == categoria_objetivo and precio_base > umbral:
+        return precio_base * (1 - descuento)
+    return precio_base
+
+
+def mostrar_menu_con_promocion(menu, categoria_objetivo, umbral, descuento):
+    """Muestra el nombre, el precio base y el precio final de cada producto."""
+    print(f"Promoción: {descuento * 100:.0f} % de descuento en '{categoria_objetivo}' "
+          f"con precio base mayor a ${umbral:,.0f}\n")
+    print(f"{'Producto':<22}{'Precio base':>14}{'Precio final':>16}  Promoción")
+    print("-" * 64)
+
+    for producto in menu:
+        nombre = producto[0]
+        precio_base = producto[2]
+        precio_final = calcular_precio_final(producto, categoria_objetivo, umbral, descuento)
+        aplica = "Sí" if precio_final != precio_base else "No"
+        print(f"{nombre:<22}{precio_base:>14,.0f}{precio_final:>16,.0f}  {aplica}")
+
+
+if __name__ == "__main__":
+    mostrar_menu_con_promocion(menu, CATEGORIA_OBJETIVO, UMBRAL_PRECIO, DESCUENTO)
